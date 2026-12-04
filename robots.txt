@@ -1,0 +1,19 @@
+# 검색엔진과 AI 검색 봇 모두 허용
+User-agent: *
+Allow: /
+
+# ChatGPT 검색
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# 네이버, 빙
+User-agent: Yeti
+Allow: /
+
+User-agent: bingbot
+Allow: /
+
+Sitemap: https://xn--vb0b29t8rge3f5skfrk.com/sitemap.xml
