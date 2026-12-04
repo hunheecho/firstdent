@@ -16,4 +16,4 @@ Allow: /
 User-agent: bingbot
 Allow: /
 
-Sitemap: https://xn--vb0b29t8rge3f5skfrk.com/sitemap.xml
+Sitemap: https://xn--vb0bv80a47j6scmvc.com/sitemap.xml
