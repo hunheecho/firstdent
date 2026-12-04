@@ -124,7 +124,7 @@
   btn.addEventListener('click',function(){set(!root.classList.contains('is-menu'));});
   nav.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a')) set(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape') set(false);});
-  var wide=window.matchMedia('(min-width:761px)');
+  var wide=window.matchMedia('(min-width:1001px)');
   if(wide.addEventListener) wide.addEventListener('change',function(e){if(e.matches) set(false);});
 })();
 
