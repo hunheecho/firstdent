@@ -1,0 +1,275 @@
+/* 첫번째치과의원 — 세 번째 시안(v3)
+   참고 브랜드(Oura)의 디자인 기준을 배치·모양·색까지 따른 버전.
+   first.css 뒤에 불러온다. 메인은 o- 로 시작하는 새 틀을 쓰고,
+   진료 페이지 등은 같은 색·모양이 되도록 기존 틀에 옷만 갈아입힌다. */
+
+:root{
+  --canvas:#f7f1e8; --surface:#fff; --ink:#1c1b1a; --stone:#4a4741; --blue:#2a72de;
+  --clay:#6b443d; --espresso:#39221e; --gold:#af751b; --ochre:#bc924c;
+  --forest:#224228; --olive:#5c6f5d; --sage:#849671; --sage-pale:#ced4b8;
+  --hair:#e1dcd3; --ash:#838280; --mute:#a8a5a0; --grey:#ececec; --silver:#cccac7; --inkband:#19191c;
+  /* 기존 틀이 쓰는 이름을 새 색에 연결 */
+  --navy:var(--stone); --deep:var(--inkband); --sky:var(--stone); --text:#3d3b38; --sub:#6e6b66; --line:var(--hair); --pale:#efe8da;
+  --top:76px; --sec:144px;
+  --r-md:12px; --r-lg:24px; --r-xl:40px; --r-full:9999px;
+}
+
+body{background:var(--canvas);color:var(--ink);font-size:18px;line-height:1.65}
+h1,h2{font-weight:300;letter-spacing:-.02em;line-height:1.22}
+
+/* ---------- 맨 위 안내 줄 */
+.o-bar{margin:0;padding:11px 16px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--ink);background:var(--canvas)}
+
+/* ---------- 상단 */
+.top{background:var(--canvas);border-bottom:1px solid transparent}
+.top.is-stuck{border-bottom-color:var(--hair);box-shadow:none}
+.top::before{display:none}
+.top__in{height:var(--top)}
+.top__drop{height:var(--top)}
+.top__logo img{height:36px}
+.top__nav{font-size:15px;font-weight:400;color:var(--stone);gap:34px}
+.top__nav a:hover,.top__more:hover{color:var(--ink)}
+.top__nav .is-here,.top__more.is-here{color:var(--ink);font-weight:600}
+.top__tel{display:none}
+.top__menu{left:-28px;padding:12px 0;border:1px solid var(--hair);border-radius:var(--r-lg);box-shadow:0 18px 40px rgba(57,34,30,.10);overflow:hidden}
+.top__menu a{padding:12px 28px;font-weight:400}
+.top__menu a:hover{background:var(--canvas)}
+.top__all{font-weight:600!important;color:var(--stone)}
+.quick{display:none!important}
+
+/* ---------- 버튼: 전부 알약 모양. 파랑은 본문의 예약 버튼 하나에만 */
+.btn,.o-btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border-radius:var(--r-full);font-size:16px;font-weight:600;white-space:nowrap;transition:opacity .15s,transform .15s}
+.btn:hover,.o-btn:hover{opacity:.9}
+.btn--s{height:44px;padding:0 22px;font-size:15px}
+.btn--navy,.o-btn--stone{background:var(--stone);color:#fff}
+.btn--sky,.o-btn--blue{background:var(--blue);color:#fff}
+.btn--navyline,.o-btn--line{border:1px solid var(--stone);color:var(--stone);background:transparent}
+.btn--white,.o-btn--cream{background:var(--canvas);color:var(--stone)}
+.btn--line{border:1px solid #fff;color:#fff}
+.closing__btns .btn--navy{background:var(--blue)}
+
+/* ---------- 공통 조각 */
+.o-eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;color:inherit}
+.o-serif{font-family:var(--serif);font-weight:300}
+.o-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.o-act--center{justify-content:center}
+.o-center{text-align:center;margin-top:44px}
+.o-sec{padding:var(--sec) 0}
+.o-sec--after{padding-top:96px;padding-bottom:0}
+.o-band{padding:var(--sec) 0}
+.o-band--clay{background:var(--clay);color:#fff}
+.o-band--ink{background:#000;color:#fff}
+.o-band--sage{background:var(--sage-pale);color:var(--forest)}
+.o h2{font-size:clamp(34px,4.7vw,68px);margin-top:14px}
+.o-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:56px}
+.o-head>p{max-width:380px;color:var(--sub)}
+.o-band .o-head>p{color:inherit}
+.o-head--center{display:block;text-align:center}
+.o-head--center>.o-eyebrow{max-width:none;color:var(--ink)}
+.o-head--center>p:last-child{max-width:540px;margin:22px auto 0;color:var(--sub)}
+.o-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px;align-items:center}
+
+/* 카드 */
+.o-cards{display:grid;gap:24px;margin:0;padding:0;list-style:none}
+.o-cards--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.o-cards--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.o-cards--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.o-card{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r-lg);padding:32px}
+.o-card h3{font-size:26px;font-weight:500;line-height:1.3;letter-spacing:-.02em}
+.o-card p{margin-top:12px;font-size:17px;color:var(--text)}
+.o-card--cream{background:var(--canvas);border-color:transparent;box-shadow:0 12px 34px rgba(57,34,30,.09)}
+
+/* ---------- 첫 화면 */
+.o-hero{padding-top:84px}
+.o-hero__in{text-align:center;padding-bottom:76px}
+.o-hero h1{margin-top:22px;font-size:clamp(44px,7.4vw,112px);line-height:1.16;letter-spacing:-.03em}
+.o-lead{max-width:640px;margin:28px auto 0;font-family:var(--serif);font-weight:300;font-size:clamp(19px,1.7vw,24px);line-height:1.55;color:var(--stone)}
+.o-hero__photo{margin:0}
+.o-hero__photo img{width:100%;height:min(68vh,720px);object-fit:cover;object-position:60% 60%}
+.o-strip{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;margin-bottom:0}
+.o-strip div{padding:2px 32px}
+.o-strip div:first-child{padding-left:0}
+.o-strip div+div{border-left:1px solid var(--hair)}
+.o-strip dt{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--ash)}
+.o-strip dd{margin-top:8px;font-size:clamp(20px,2vw,28px);font-weight:400;color:var(--stone);letter-spacing:-.01em}
+
+/* ---------- 원장 */
+.o-doctor{display:grid;grid-template-columns:7fr 5fr;gap:96px;align-items:center}
+.o-doctor__text .o-serif{margin-top:34px;font-size:24px;line-height:1.55}
+.o-doctor__text p+p{margin-top:18px}
+.o-doctor__text p{color:rgba(255,255,255,.86)}
+.o-doctor__text .o-eyebrow{color:rgba(255,255,255,.75)}
+.o-sign{margin-top:38px!important;font-size:14px;color:rgba(255,255,255,.7)!important}
+.o-sign strong{margin-left:10px;font-family:var(--serif);font-size:26px;font-weight:400;letter-spacing:.1em;color:#fff}
+.o-person{margin:0}
+.o-person img{width:100%;aspect-ratio:4/4.8;object-fit:cover;border-radius:var(--r-lg)}
+.o-person figcaption{margin-top:18px}
+.o-person strong{display:block;font-size:20px;font-weight:500}
+.o-person span{display:block;margin-top:2px;font-size:13px;color:rgba(255,255,255,.72)}
+.o-career{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:80px}
+.o-career h3{padding-bottom:14px;border-bottom:1px solid var(--stone);font-size:12px;font-weight:700;letter-spacing:.1em}
+.o-career li{padding:14px 0;border-bottom:1px solid var(--hair);font-size:16px;color:var(--text)}
+
+/* ---------- 처음 오시면 */
+.o-steps .o-card{display:flex;flex-direction:column;min-height:320px}
+.o-badge{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin-bottom:52px;border:1px solid var(--silver);border-radius:50%;font-size:22px;color:var(--stone)}
+.o-steps h3{font-size:24px}
+.o-steps p b{font-weight:600;color:var(--ink)}
+.o-steps em{margin-top:auto;padding-top:26px;font-style:normal;font-size:13px;color:var(--ash)}
+.o-steps .is-key{background:var(--ink);border-color:var(--ink);color:#fff}
+.o-steps .is-key p{color:rgba(255,255,255,.82)}
+.o-steps .is-key p b{color:#fff}
+.o-steps .is-key .o-badge{border-color:rgba(255,255,255,.4);color:#fff}
+.o-steps .is-key em{color:var(--mute)}
+
+/* ---------- 진료 안내: 어두운 띠 위의 종이 카드 */
+.o-clip{position:relative;display:block;min-height:250px;padding:32px 32px 92px;border-radius:var(--r-lg);background:var(--canvas);color:var(--ink);box-shadow:0 12px 34px rgba(0,0,0,.28);transition:transform .25s}
+.o-clip:hover{transform:translateY(-4px)}
+.o-clip h3{font-family:var(--serif);font-size:30px;font-weight:400;line-height:1.3;letter-spacing:-.02em}
+.o-clip p{margin-top:12px;font-size:16.5px;color:var(--text)}
+.o-plus{position:absolute;left:32px;bottom:28px;width:44px;height:44px;border:1px solid var(--stone);border-radius:50%}
+.o-plus::before,.o-plus::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:var(--stone);transform:translate(-50%,-50%)}
+.o-plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+
+/* ---------- 시설 */
+.o-gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.o-gallery figure{margin:0;grid-column:span 5}
+.o-gallery figure:nth-child(1),.o-gallery figure:nth-child(4){grid-column:span 7}
+.o-gallery img{width:100%;height:440px;object-fit:cover;border-radius:var(--r-lg)}
+.o-gallery figcaption{margin-top:12px;font-size:14px;color:var(--ash)}
+.o-stats{margin-top:112px;text-align:center}
+.o-stats h3{font-size:clamp(28px,2.9vw,40px);line-height:1.3}
+.o-stats dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:52px}
+.o-stats dt span{display:flex;align-items:center;justify-content:center;width:148px;height:148px;margin:0 auto;border:1px solid var(--silver);border-radius:50%;font-size:23px;color:var(--stone)}
+.o-stats dd{max-width:250px;margin:20px auto 0;font-size:16px;color:var(--text)}
+
+/* ---------- 진료 시간 */
+.o-band--sage p{color:var(--forest)}
+.o-band--sage h2+p{margin-top:22px;opacity:.86}
+.o-card--table{padding:10px 32px}
+.o-card--table table{width:100%;border-collapse:collapse;font-size:18px;color:var(--ink)}
+.o-card--table th,.o-card--table td{padding:20px 0;border-bottom:1px solid var(--hair);text-align:left;font-weight:400}
+.o-card--table td{text-align:right;font-weight:600;white-space:nowrap}
+.o-card--table tr:last-child th,.o-card--table tr:last-child td{border-bottom:0}
+.o-card--table i{margin-left:10px;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--olive)}
+
+/* ---------- 오시는 길 */
+.o-map .visit__map{aspect-ratio:1/.86;border-radius:var(--r-xl);background:linear-gradient(160deg,var(--grey),var(--silver))}
+.o-map .visit__terminal{background:#dedbd6;border-radius:var(--r-md);color:var(--stone)}
+.o-map .visit__pin{padding:10px 18px;border-bottom:0;border-radius:var(--r-full);box-shadow:0 8px 22px rgba(57,34,30,.16)}
+.o-map .visit__pin b{color:var(--ash)}
+.o-dl{margin-top:34px;border-top:1px solid var(--hair)}
+.o-dl div{display:flex;padding:17px 0;border-bottom:1px solid var(--hair)}
+.o-dl dt{flex:none;width:110px;font-size:15px;color:var(--ash)}
+
+/* ---------- 예약 */
+.o-closing{padding-top:0}
+.o-closing .wrap>*{position:relative}
+.o-closing .wrap{padding-top:var(--sec);background:linear-gradient(var(--hair),var(--hair)) top center/calc(100% - 2*var(--pad)) 1px no-repeat}
+.o-closing p{margin-top:20px;color:var(--sub)}
+
+/* ---------- 하단 */
+.foot{background:var(--inkband);color:var(--mute)}
+.foot__about{color:#d8d4ce}
+.foot nav a{color:#fff}
+
+/* ---------- 진료 페이지 등 기존 틀에 같은 옷 입히기 */
+.lead h1{font-weight:300;font-size:clamp(44px,5.2vw,80px)}
+.lead__line{font-weight:300;color:var(--stone)}
+.lead__photo{border-right:0}
+.lead__photo img{border-radius:var(--r-lg)}
+.tabs__in{gap:8px;padding-top:18px;padding-bottom:18px}
+.tabs a{margin:0;padding:9px 18px;border:2px solid transparent;border-radius:var(--r-full);font-size:15px;color:var(--stone)}
+.tabs a.is-here{border-color:var(--silver);color:var(--ink);font-weight:600}
+.facts strong{font-weight:500;color:var(--stone)}
+.sec{border-top:1px solid var(--stone)}
+.sec__head h2{font-weight:400}
+.crit{gap:24px}
+.crit>div,.crit__no{padding:28px 32px 20px!important;border:1px solid var(--hair);border-radius:var(--r-lg);background:var(--surface)}
+.crit li:last-child{border-bottom:0}
+.crit li::before,.crit__no li::before{background:var(--silver)}
+.steps td:last-child{color:var(--stone)}
+.say{background:var(--clay);color:#fff}
+.say__line{font-weight:300;color:#fff}
+.say__text p{color:rgba(255,255,255,.86)}
+.say__sign{border-top-color:rgba(255,255,255,.3);color:rgba(255,255,255,.7)!important}
+.say__sign strong{font-weight:400;color:#fff}
+.closing__line{font-weight:300;color:var(--ink)}
+.page .closing{background:var(--pale)}
+.doc__note a,.sec__head p a,.ask__more a,.fee a{color:var(--stone)}
+.dock{background:var(--canvas)}
+.dock a{color:var(--stone)}
+.dock .is-main{background:var(--stone);color:#fff}
+
+@media (max-width:1320px){.top__nav{gap:26px}}
+@media (max-width:1180px){
+  :root{--sec:112px}
+  .o-doctor,.o-two{gap:56px}
+  .o-cards--4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .o-steps .o-card{min-height:270px}
+  .o-gallery img{height:340px}
+  .o-stats dt span{width:128px;height:128px;font-size:21px}
+  .o-strip div{padding:2px 20px}
+  .o-career{gap:32px}
+}
+@media (max-width:1000px){
+  .o-bar{display:none}
+  .mnav{background:var(--canvas)}
+  .o-cards--3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .top__burger{color:var(--stone)}
+}
+@media (max-width:760px){
+  :root{--sec:80px;--top:64px}
+  body{font-size:16px}
+  .top__logo img{height:30px}
+  .btn,.o-btn{height:50px;padding:0 24px;font-size:15.5px}
+  .o h2{font-size:34px;margin-top:12px}
+  .o-head{display:block;margin-bottom:32px}
+  .o-head>p{margin-top:16px}
+  .o-cards--2,.o-cards--3,.o-cards--4{grid-template-columns:minmax(0,1fr)}
+  .o-cards{gap:14px}
+  .o-card{padding:24px}
+  .o-card h3{font-size:22px}
+  .o-card p{font-size:15.5px}
+  .o-hero{padding-top:44px}
+  .o-hero__in{padding-bottom:44px}
+  .o-hero h1{font-size:42px;margin-top:16px}
+  .o-lead{font-size:18px;margin-top:20px}
+  .o-act{margin-top:28px}
+  .o-hero__photo img{height:46vh}
+  .o-strip{grid-template-columns:1fr 1fr;margin-top:8px}
+  .o-strip div{padding:18px 0 18px 16px!important}
+  .o-strip div:nth-child(odd){padding-left:0!important;border-left:0}
+  .o-strip div:nth-child(n+3){border-top:1px solid var(--hair)}
+  .o-strip dd{font-size:19px}
+  .o-sec--after{padding-top:56px}
+  .o-doctor,.o-two{grid-template-columns:minmax(0,1fr);gap:36px}
+  .o-doctor__text .o-serif{font-size:19px;margin-top:24px}
+  .o-person img{aspect-ratio:4/3.4}
+  .o-career{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:48px}
+  .o-steps .o-card{min-height:0}
+  .o-badge{width:46px;height:46px;margin-bottom:22px;font-size:19px}
+  .o-steps em{padding-top:18px}
+  .o-clip{min-height:0;padding:24px 24px 84px}
+  .o-clip h3{font-size:24px}
+  .o-plus{left:24px;bottom:24px}
+  .o-gallery{gap:14px}
+  .o-gallery figure,.o-gallery figure:nth-child(1),.o-gallery figure:nth-child(4){grid-column:span 12}
+  .o-gallery img{height:230px}
+  .o-stats{margin-top:64px}
+  .o-stats dl{grid-template-columns:1fr 1fr;gap:32px 12px;margin-top:32px}
+  .o-stats dt span{width:112px;height:112px;font-size:19px}
+  .o-stats dd{font-size:15px}
+  .o-card--table{padding:4px 20px}
+  .o-card--table table{font-size:16px}
+  .o-card--table th,.o-card--table td{padding:16px 0}
+  .o-card--table i{display:block;margin:2px 0 0}
+  .o-two--map .o-map{order:2}
+  .o-dl dt{width:84px}
+  .o-closing .wrap{background-size:calc(100% - 44px) 1px}
+  .lead h1{font-size:40px}
+  .tabs__in{padding-top:12px;padding-bottom:12px}
+  .tabs a{padding:8px 14px;font-size:14.5px}
+  .crit{gap:14px}
+  .crit>div,.crit__no{padding:22px 22px 12px!important}
+}

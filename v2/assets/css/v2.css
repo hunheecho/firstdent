@@ -1,0 +1,125 @@
+/* 첫번째치과의원 — 새 버전(v2) 덮어쓰기 층
+   기존 first.css 뒤에 불러온다. 구조와 색(네이비·하늘), 글꼴은 그대로 두고
+   바탕, 글자 굵기와 크기 단계, 여백 리듬, 하늘색 쓰는 자리만 DESIGN.md 기준으로 바꾼다. */
+
+:root{
+  --paper:#F6F2EA;      /* 기본 바탕: 따뜻한 종이색 */
+  --paper-2:#EDE7DA;    /* 한 단계 짙은 바탕: 구역을 나눌 때 */
+  --line:#DDD6C8;       /* 종이색 위의 가는 줄 */
+  --line-2:#CFC7B6;     /* 짙은 바탕 위의 가는 줄 */
+  --pale:var(--paper-2);
+  /* 여백 단계: 8px 기준 */
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px; --s8:136px;
+  --sec:var(--s8);
+}
+
+/* ---------- 바탕: 흰색은 떠 있는 면(메뉴, 표 강조)에만 */
+body{background:var(--paper);font-size:18px;line-height:1.7}
+.ask,.first,.closing{background:transparent}
+.top{background:var(--paper);border-bottom-color:transparent;transition:box-shadow .3s,border-color .3s}
+.top.is-stuck{border-bottom-color:var(--line);box-shadow:0 6px 24px rgba(60,45,20,.07)}
+.top__menu{box-shadow:0 14px 30px rgba(60,45,20,.10)}
+.quick{box-shadow:0 6px 24px rgba(60,45,20,.14)}
+
+/* 짙은 바탕 위의 줄은 따뜻한 색으로 */
+.pin__list,.pin__list li,.doctor__sign,.doctor__career li,.doctor__career ul:last-child,.say__sign{border-color:var(--line-2)}
+.hours__table th,.hours__table td{border-bottom-color:var(--line-2)}
+.lead__path a{border-bottom-color:var(--line-2)}
+.pin__line span{background-image:linear-gradient(90deg,var(--navy) calc(var(--p,1)*100%),#B8B0A0 calc(var(--p,1)*100%))}
+.js-pin .pin__ticks i{background:var(--line-2)}
+.js-pin .pin__ticks i.is-on{background:var(--sky)}
+.js-pin .pin__list li{color:#A0998B}
+.js-pin .pin__list li.is-on{color:var(--navy)}
+
+/* ---------- 글자: 큰 명조는 가늘게, 굵기 대신 크기로 위계 */
+h1,h2{font-weight:400;line-height:1.32}
+h2{font-size:clamp(32px,3.5vw,50px)}
+.hero h1{font-size:clamp(40px,5.6vw,82px);line-height:1.28}
+.ask__head h2,.care h2{font-size:clamp(34px,3.6vw,52px)}
+.pin__text h2{font-size:clamp(36px,3.8vw,56px)}
+.lead h1{font-size:clamp(42px,4.8vw,68px)}
+.sec__head h2{font-size:clamp(24px,2.3vw,32px);font-weight:500;line-height:1.4}
+.ask__list dt,.pin__line,.closing__line,.say__line,.lead__line,.care__list strong,.doctor__letter p:first-child,.space__std h3{font-weight:500}
+.closing__line{font-size:clamp(28px,3vw,42px)}
+.say__line{font-size:clamp(28px,3.1vw,44px);line-height:1.45}
+.ask__list dt{font-size:30px}
+/* 작은 머리말: 조용하게 */
+.tag{font-size:13px;letter-spacing:.1em;margin-bottom:var(--s2)}
+.doctor__letter p,.say__text p{font-size:18px}
+
+/* ---------- 여백: 구역 사이를 한 값으로 */
+.ask,.first,.care,.space,.hours,.visit{padding:var(--sec) 0}
+.pin{padding:var(--sec) 0 var(--s6)}
+.doctor{padding:var(--s5) 0 var(--sec)}
+.closing{padding:var(--s7) 0}
+.lead{padding:var(--s7) 0}
+.lead--plain{padding:88px 0}
+.doc{padding-bottom:var(--sec)}
+.say{margin-top:112px;padding:112px 0}
+.say+.wrap>.sec:first-child{margin-top:112px}
+.sec{gap:var(--s6);margin-top:104px;padding-top:var(--s4)}
+.facts+.sec{margin-top:88px}
+.ask__in,.doctor__in{gap:var(--s7)}
+.hours__in,.visit__in{gap:72px}
+.care__in{gap:var(--s6)}
+.care__list{margin-top:var(--s5)}
+.head{margin-bottom:var(--s5)}
+.space__std{margin-top:var(--s7)}
+.ask__list div{padding:var(--s4) 0}
+
+/* ---------- 하늘색 채움은 본문의 예약 버튼 하나에만 */
+.quick .is-main{background:var(--navy);color:#fff}
+.closing__btns .btn--navy{background:var(--sky);color:var(--deep)}
+
+/* ---------- 누르는 곳은 44px 이상 */
+.btn--s{height:44px}
+.top__menu a{padding:12px 24px}
+
+/* 진료 안내: 목록 칸이 사진 칸을 밀어내 가로로 넘치던 것 수정(기존 761~800px 폭 문제) */
+.care__in{grid-template-columns:minmax(0,1fr) 380px}
+@media (max-width:1180px){
+  :root{--sec:104px}
+  .care__in{grid-template-columns:minmax(0,1fr) 300px}
+  .ask__in,.doctor__in{gap:56px}
+  .hours__in,.visit__in{gap:48px}
+  .sec{gap:40px}
+}
+@media (max-width:1000px){
+  .mnav{background:var(--paper)}
+  .care__in{grid-template-columns:minmax(0,1fr) 220px;gap:32px}
+  .care__list a{grid-template-columns:170px 1fr auto;gap:16px}
+}
+@media (max-width:760px){
+  :root{--sec:80px}
+  body{font-size:16px}
+  h2{font-size:30px}
+  .hero h1{font-size:38px}
+  .ask__head h2,.care h2,.pin__text h2{font-size:32px}
+  .ask__list dt{font-size:22px}
+  .ask__list div{padding:24px 0}
+  .ask__in{gap:36px}
+  .doctor__in{gap:44px}
+  .hours__in{gap:30px}
+  .visit__in{gap:36px}
+  .care__in{grid-template-columns:1fr;gap:40px}
+  .care__list a{grid-template-columns:1fr auto;gap:4px 12px}
+  .care__list{margin-top:30px}
+  .head{margin-bottom:30px}
+  .space__std{margin-top:52px}
+  .pin{padding:var(--sec) 0 var(--s4)}
+  .doctor{padding:var(--s3) 0 var(--sec)}
+  .closing{padding:var(--s6) 0}
+  .closing__line{font-size:28px}
+  .lead{padding:48px 0 56px}
+  .lead--plain{padding:48px 0}
+  .lead h1{font-size:40px}
+  .sec{gap:22px;margin-top:64px;padding-top:22px}
+  .facts+.sec{margin-top:56px}
+  .sec__head h2{font-size:24px}
+  .say{margin-top:64px;padding:64px 0}
+  .say__line{font-size:25px}
+  .say+.wrap>.sec:first-child{margin-top:64px}
+  .doctor__letter p,.say__text p{font-size:16.5px}
+  .doc--fees .sec{margin-top:48px}
+  .doc--faq .sec{margin-top:52px}
+}
