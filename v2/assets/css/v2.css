@@ -123,3 +123,6 @@ h2{font-size:clamp(32px,3.5vw,50px)}
   .doc--fees .sec{margin-top:48px}
   .doc--faq .sec{margin-top:52px}
 }
+
+/* 첫 화면 설명 문장: 줄 길이를 고르게 */
+.hero__lead{text-wrap:balance}
