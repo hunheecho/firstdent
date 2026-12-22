@@ -110,20 +110,32 @@
   btn.addEventListener('click',function(e){e.stopPropagation();set(!drop.classList.contains('is-open'));});
   document.addEventListener('click',function(e){if(!drop.contains(e.target)) set(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape') set(false);});
+  drop.querySelector('.top__menu').addEventListener('click',function(e){
+    if(e.target.closest&&e.target.closest('a')){set(false);drop.classList.add('is-shut');}
+  });
+  drop.addEventListener('mouseleave',function(){drop.classList.remove('is-shut');});
 })();
 
 /* 모바일 전체 메뉴 */
 (function(){
   var btn=document.querySelector('.top__burger'), nav=document.getElementById('mnav'); if(!btn||!nav) return;
   var root=document.documentElement, label=btn.querySelector('span');
+  var behind=document.querySelectorAll('main, .foot, .quick');
   function set(open){
+    var was=root.classList.contains('is-menu');
     root.classList.toggle('is-menu',open);
     btn.setAttribute('aria-expanded',open?'true':'false');
     label.textContent=open?'닫기':'메뉴';
+    // 메뉴가 열려 있는 동안 뒤쪽 본문은 키보드로 들어가지 않게
+    for(var i=0;i<behind.length;i++){ if(open) behind[i].setAttribute('inert',''); else behind[i].removeAttribute('inert'); }
+    if(was&&!open&&document.activeElement&&nav.contains(document.activeElement)) btn.focus();
   }
   btn.addEventListener('click',function(){set(!root.classList.contains('is-menu'));});
-  nav.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a')) set(false);});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape') set(false);});
+  // 메뉴 안의 링크든 하단 고정 버튼이든, 링크를 누르면 메뉴를 닫음
+  document.addEventListener('click',function(e){
+    if(root.classList.contains('is-menu')&&e.target.closest&&e.target.closest('a')) set(false);
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('is-menu')){set(false);btn.focus();}});
   var wide=window.matchMedia('(min-width:1001px)');
   if(wide.addEventListener) wide.addEventListener('change',function(e){if(e.matches) set(false);});
 })();
@@ -136,4 +148,20 @@
     if(el&&el.tagName==='DETAILS'){el.open=true;el.scrollIntoView();}
   }
   window.addEventListener('hashchange',open); open();
+})();
+
+/* 진료 페이지 탭: 지금 보고 있는 항목이 화면 안에 오게 옆으로 옮김 */
+(function(){
+  var box=document.querySelector('.tabs__in'), cur=box&&box.querySelector('.is-here'); if(!cur) return;
+  function go(){ box.scrollLeft=Math.max(0, cur.offsetLeft-(box.clientWidth-cur.offsetWidth)/2); }
+  go(); window.addEventListener('load',go);
+})();
+
+/* 모바일 진료 페이지: 핵심 정보 세 가지를 사진보다 먼저 보여줌 */
+(function(){
+  var fig=document.querySelector('.lead .lead__photo'), facts=document.querySelector('.doc .facts'); if(!fig||!facts) return;
+  var home=fig.parentNode, mq=window.matchMedia('(max-width:760px)');
+  function place(){ if(mq.matches) facts.parentNode.insertBefore(fig,facts.nextSibling); else home.appendChild(fig); }
+  if(mq.addEventListener) mq.addEventListener('change',place);
+  place();
 })();

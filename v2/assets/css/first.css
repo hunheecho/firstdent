@@ -112,7 +112,7 @@ br.m{display:none}
 .pin__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .pin__photo img.is-on{opacity:1}
 /* scroll-driven version: switched on by script on wide screens */
-.js-pin .pin{height:230vh;padding:0}
+.js-pin .pin{height:185vh;padding:0}
 .js-pin .pin__stage{position:sticky;top:var(--top);height:calc(100vh - var(--top));display:flex;align-items:center}
 .js-pin .pin__stage>.wrap{width:100%}
 .js-pin .pin__photo{max-height:calc(100vh - var(--top) - 120px);justify-self:end;width:100%}
@@ -537,4 +537,49 @@ br.m{display:none}
   .dock a{display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--navy)}
   .dock a+a{border-left:1px solid var(--line)}
   .dock .is-main{background:var(--navy);color:#fff}
+}
+
+
+/* ── 2026-12-22 검토 반영 ── */
+/* 진료 안내 드롭다운: 링크를 누른 뒤에는 마우스를 뗄 때까지 닫아 둠 */
+.top__drop.is-shut .top__menu{opacity:0!important;visibility:hidden!important}
+/* 비급여 표의 항목 위치로 바로 갈 때 상단 메뉴에 가리지 않게 */
+.doc--fees .sec{scroll-margin-top:calc(var(--top) + 20px)}
+/* 탭 줄: 옆으로 넘길 때 위치 기준 */
+.tabs__in{position:relative}
+/* 모바일에서 사진이 핵심 정보 아래로 내려왔을 때 */
+.doc .lead__photo{margin:26px 0 0}
+/* 태블릿 폭(761–1180px): 오른쪽 빠른 메뉴가 없는 구간에 하단 버튼 줄을 보여줌 */
+@media (min-width:761px) and (max-width:1180px){
+  body{padding-bottom:58px}
+  .dock{display:grid;grid-template-columns:1fr 1.4fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;height:58px;background:#fff;border-top:1px solid var(--line)}
+  .dock a{display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--navy)}
+  .dock a+a{border-left:1px solid var(--line)}
+  .dock .is-main{background:var(--navy);color:#fff}
+  .mnav{bottom:58px}
+}
+/* 비급여 표: 960px 이하에서는 칸이 좁아지므로 한 줄씩 쌓아서 보여줌 */
+@media (min-width:761px) and (max-width:960px){
+  .doc--fees .steps thead{display:none}
+  .doc--fees .steps tr{display:grid;grid-template-columns:1fr auto;padding:16px 0;border-bottom:1px solid var(--line)}
+  .doc--fees .steps th,.doc--fees .steps td{border:0;padding:0}
+  .doc--fees .steps tbody th{width:auto;white-space:normal}
+  .doc--fees .steps td:last-child{width:auto;grid-column:2;grid-row:1}
+  .doc--fees .steps td:nth-child(2){grid-column:1/-1;margin-top:6px}
+  .doc--fees .steps td:nth-child(2):empty{display:none}
+}
+/* 인쇄·PDF 저장: 스크롤 효과로 숨겨 둔 내용을 모두 보이게 하고, 고정 메뉴는 뺌 */
+@media print{
+  [data-rv],.pin__line span,.pin__list li,.pin__photo img{opacity:1!important;transform:none!important;transition:none!important}
+  .top,.mnav,.quick,.dock,.closing__btns,.hero__act{display:none!important}
+  body{padding:0!important}
+  .js-pin .pin{height:auto!important}
+  .js-pin .pin__stage{position:static!important;height:auto!important}
+  .sec,.fee div,.steps tr,details{break-inside:avoid}
+}
+/* 상단 메뉴에 비급여 진료비가 들어간 만큼, 좁은 PC 폭에서 간격을 줄임 */
+@media (min-width:1001px) and (max-width:1120px){
+  .top__nav{gap:16px;font-size:14.5px}
+  .top__in{gap:14px}
+  .top__act{gap:12px}
 }

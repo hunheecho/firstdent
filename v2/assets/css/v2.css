@@ -126,3 +126,8 @@ h2{font-size:clamp(32px,3.5vw,50px)}
 
 /* 첫 화면 설명 문장: 줄 길이를 고르게 */
 .hero__lead{text-wrap:balance}
+
+/* 아주 좁은 화면(360px 이하)에서 첫 화면 제목이 낱말 하나로 줄바꿈되지 않게 */
+@media (max-width:360px){
+  .hero h1{font-size:33px}
+}
