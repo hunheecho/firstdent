@@ -119,13 +119,13 @@
 /* 모바일 전체 메뉴 */
 (function(){
   var btn=document.querySelector('.top__burger'), nav=document.getElementById('mnav'); if(!btn||!nav) return;
-  var root=document.documentElement, label=btn.querySelector('span');
+  var root=document.documentElement, label=btn.querySelector('span'), L0=label.textContent, L1=btn.getAttribute('data-close')||'닫기';
   var behind=document.querySelectorAll('main, .foot, .quick');
   function set(open){
     var was=root.classList.contains('is-menu');
     root.classList.toggle('is-menu',open);
     btn.setAttribute('aria-expanded',open?'true':'false');
-    label.textContent=open?'닫기':'메뉴';
+    label.textContent=open?L1:L0;
     // 메뉴가 열려 있는 동안 뒤쪽 본문은 키보드로 들어가지 않게
     for(var i=0;i<behind.length;i++){ if(open) behind[i].setAttribute('inert',''); else behind[i].removeAttribute('inert'); }
     if(was&&!open&&document.activeElement&&nav.contains(document.activeElement)) btn.focus();
@@ -164,4 +164,11 @@
   function place(){ if(mq.matches) facts.parentNode.insertBefore(fig,facts.nextSibling); else home.appendChild(fig); }
   if(mq.addEventListener) mq.addEventListener('change',place);
   place();
+})();
+
+/* 언어 메뉴: 바깥을 누르거나 Esc 를 누르면 닫힘 */
+(function(){
+  var d=document.querySelector('details.lang'); if(!d) return;
+  document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target)) d.open=false;});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape') d.open=false;});
 })();
